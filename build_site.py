@@ -3,7 +3,7 @@
 Construit le site statique (dossier ./site) pour GitHub Pages, sans base de données.
 - lit data/simulation_AUc.gpkg (Lambert-93) et le convertit en WGS84
 - récupère les contours des communes du Sicoval (geo.api.gouv.fr), ou data/communes.geojson s'il existe
-- copie public/index.html et data/chiffres_cles.json
+- copie index.html et chiffres_cles.json
 Uniquement la bibliothèque standard Python (rien à installer).
 """
 import json, math, os, shutil, sqlite3, struct, sys, urllib.request
@@ -166,7 +166,8 @@ if __name__ == "__main__":
     if manquants: print("ATTENTION : codes INSEE AUc absents des communes :", sorted(manquants))
     ecrire(SORTIE + "/data/auc.json", auc)
     ecrire(SORTIE + "/data/communes.json", com)
-    shutil.copy("data/chiffres_cles.json", SORTIE + "/data/chiffres_cles.json")
-    shutil.copy("public/index.html", SORTIE + "/index.html")
+    cles = "data/chiffres_cles.json" if os.path.exists("data/chiffres_cles.json") else "chiffres_cles.json"
+    shutil.copy(cles, SORTIE + "/data/chiffres_cles.json")
+    shutil.copy("index.html", SORTIE + "/index.html")
     open(SORTIE + "/.nojekyll", "w").close()
     print("Site prêt dans", SORTIE)
