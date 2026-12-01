@@ -87,7 +87,7 @@ function afficher(taux) {
   if (couche) map.removeLayer(couche);
   couche = L.geoJSON(geoCommunes, {
     pane: 'communes',
-    style: f => ({ fillColor: couleur(pertes[f.properties.insee] || 0, perteMax), fillOpacity: .7, weight: 1, color: '#fff' }),
+    style: f => ({ fillColor: couleur(pertes[f.properties.insee] || 0, perteMax), fillOpacity: .7, weight: 1.5, color: '#000' }),
     onEachFeature: (f, l) => l.bindTooltip(f.properties.nom + ' : ' + fmt(pertes[f.properties.insee] || 0) + ' tCO2e', { sticky: true })
   }).addTo(map);
   document.getElementById('leg').innerHTML =
